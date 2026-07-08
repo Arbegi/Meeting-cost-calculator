@@ -8,7 +8,9 @@
       content="A neutral, factual calculator for the cost of a meeting. Enter attendees, fully-loaded hourly cost, duration, and recurrence to see per-meeting, per-attendee, and annualized costs."
     />
     <title>Meeting Cost Calculator</title>
-    <link rel="stylesheet" href="styles.css" />
+    <!-- Bump ?v= when styles.css or app.js change, so browsers fetch fresh
+         assets after a deploy instead of serving a stale cached copy. -->
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
     <a class="skip-link" href="#results">Skip to results</a>
@@ -191,6 +193,6 @@
       </div>
     </footer>
 
-    <script src="app.js" defer></script>
+    <script src="app.js?v=2" defer></script>
   </body>
 </html>
