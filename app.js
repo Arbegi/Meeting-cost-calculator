@@ -22,6 +22,7 @@
    *   weekly   = 52
    *   biweekly = 26
    *   monthly  = 12
+   *   quarterly = 4
    *
    * We pick 260 workdays for "daily" rather than 365 because most recurring
    * work meetings happen on working days. If you want calendar days, switch
@@ -33,6 +34,7 @@
     weekly: 52,
     biweekly: 26,
     monthly: 12,
+    quarterly: 4,
   };
 
   /* ------------------------------------------------------------------ */

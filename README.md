@@ -57,7 +57,7 @@ works correctly at the project subpath without any base-URL configuration.
 | Attendee count | 6 | Integer, `min=1`. |
 | Fully-loaded hourly cost per attendee (USD) | 75 | Includes salary + benefits + payroll tax + overhead. See assumption below. |
 | Duration (minutes) | 30 | Integer, `min=1`. |
-| Recurring frequency | Weekly | one-off / daily / weekly / biweekly / monthly. |
+| Recurring frequency | Weekly | one-off / daily / weekly / biweekly / monthly / quarterly. |
 | Overhead cost per meeting (USD, optional) | 0 | Flat cost added once per meeting (room, catering, tooling, licenses). |
 | Minutes waiting / late start (optional) | 0 | When > 0, a "Cost of waiting" row appears in results. |
 
@@ -98,6 +98,7 @@ costOfWaiting      = costPerMinute × minutesWaited
 | Weekly      | 52 |
 | Biweekly    | 26 |
 | Monthly     | 12 |
+| Quarterly   | 4 |
 
 The "daily" choice uses **260 workdays** rather than 365 calendar days because
 most recurring work meetings happen on working days. To use calendar days,

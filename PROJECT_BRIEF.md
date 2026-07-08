@@ -23,7 +23,7 @@ The working directory `/home/bgc/Workspaces/meeting_calculator/` is a blank slat
 ### Inputs (core)
 - **Attendees:** count, plus optional per-attendee or blended hourly cost (compensation). Support a simple "blended rate" default and an "itemized attendees" mode.
 - **Meeting duration:** length in minutes (or start + end times).
-- **Recurring frequency:** one-off, daily, weekly, biweekly, monthly (drives annualized cost).
+- **Recurring frequency:** one-off, daily, weekly, biweekly, monthly, quarterly (drives annualized cost).
 - **Overhead / venue cost:** optional flat cost per meeting (room booking, catering, tooling/licenses, etc.).
 
 ### Outputs (core)
@@ -46,7 +46,7 @@ The working directory `/home/bgc/Workspaces/meeting_calculator/` is a blank slat
 
 ### MVP (ship first)
 1. Single static page: `index.html`, `styles.css`, `app.js` — no build, no backend, no deps.
-2. Inputs: attendee count, blended hourly rate (with editable default), duration (minutes), recurring frequency (one-off / weekly / biweekly / monthly / daily), optional flat overhead cost.
+2. Inputs: attendee count, blended hourly rate (with editable default), duration (minutes), recurring frequency (one-off / weekly / biweekly / monthly / quarterly / daily), optional flat overhead cost.
 3. Live calculation as the user types (no submit button needed — instant feedback reinforces "clarity").
 4. Outputs: per-meeting total, cost per attendee, annualized recurring cost, cost-per-minute (enables the waiting-cost readout).
 5. Late-start cost: a small input for "minutes people waited" → shows the wasted cost. This is the highest-value clarity lever and stays in MVP.
@@ -70,7 +70,7 @@ Ordered for the chain feature-planner → code-generator → code-reviewer → d
 
 ### P0 — Foundation
 - **[MVP-01] Scaffold static site.** Create `index.html`, `styles.css`, `app.js` in the repo root. Add a minimal README with how to run (open `index.html` in a browser) and that the stack is static HTML/CSS/JS by design. Initialize git repo and an initial commit. *Acceptance: page loads and shows a heading; README explains the stack and how to run; `git init` done.*
-- **[MVP-02] Build the input form (UI).** Semantic, accessible form with labeled fields: attendee count (number), fully-loaded hourly cost per attendee (number, USD-prefixed, with a short help text/tooltip noting it includes benefits + payroll tax + overhead), duration in minutes (number), recurring frequency (select: one-off / daily / weekly / biweekly / monthly), overhead cost (number, optional, USD), minutes-waiting / late start (number, optional). Use `<label>` + `for`, sensible defaults, `min`/`step` on numeric fields. *Acceptance: all MVP fields render, are keyboard-navigable, and are labeled for screen readers.*
+- **[MVP-02] Build the input form (UI).** Semantic, accessible form with labeled fields: attendee count (number), fully-loaded hourly cost per attendee (number, USD-prefixed, with a short help text/tooltip noting it includes benefits + payroll tax + overhead), duration in minutes (number), recurring frequency (select: one-off / daily / weekly / biweekly / monthly / quarterly), overhead cost (number, optional, USD), minutes-waiting / late start (number, optional). Use `<label>` + `for`, sensible defaults, `min`/`step` on numeric fields. *Acceptance: all MVP fields render, are keyboard-navigable, and are labeled for screen readers.*
 - **[MVP-03] Layout & base styling.** Clean, readable layout: form on the left, live results on the right (stacks on mobile). Calm typography, generous spacing, accessible color contrast. No framework. *Acceptance: usable and legible at mobile and desktop widths; results panel is visually distinct from inputs.*
 
 ### P0 — Core logic
