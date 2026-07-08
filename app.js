@@ -182,7 +182,7 @@
     const attendees = parseNumber(els.attendees.value);
     const hourlyRate = parseNumber(els.hourlyRate.value);
     const duration = parseNumber(els.duration.value);
-    const overhead = parseNumber(els.overhead.value) || 0;
+    const overhead = Math.max(0, parseNumber(els.overhead.value) || 0);
     const minutesWaiting = parseNumber(els.minutesWaiting.value) || 0;
     const frequency = els.frequency.value;
 

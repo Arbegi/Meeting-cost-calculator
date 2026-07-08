@@ -8,6 +8,13 @@ waiting on a late start.
 The tone is neutral and numbers-forward: the tool reports the cost and how it
 is derived. It does not editorialize about whether a meeting is "expensive".
 
+## Who it's for
+
+Anyone scheduling or attending work meetings who wants to understand their
+real cost — managers, individual contributors, and ops/finance folks. The tool
+makes a usually-invisible cost visible so people can decide whether a meeting
+is worth it; it does not make that decision for them.
+
 ## How to run / host
 
 No build step, no backend, no external runtime dependencies. The calculator
@@ -18,6 +25,21 @@ works offline.
 - **Host it:** copy `index.html`, `styles.css`, and `app.js` to any static
   host (GitHub Pages, Netlify, S3, an internal file server, etc.). No
   server-side code is required.
+
+### Host on GitHub Pages (automatic)
+
+This repo includes a GitHub Actions workflow (`.github/workflows/deploy.yml`)
+that builds and publishes the site to GitHub Pages on every push to the
+default branch. To enable it:
+
+1. Push the repo to GitHub (`git push -u origin main`).
+2. In the repo, go to **Settings → Pages → Build and deployment**.
+3. Set **Source** to **GitHub Actions** (not "Deploy from a branch").
+4. The workflow runs on the next push and publishes the site at
+   `https://<your-username>.github.io/<repo-name>/`.
+
+Asset paths in `index.html` are relative (`styles.css`, `app.js`), so the site
+works correctly at the project subpath without any base-URL configuration.
 
 ## Files
 
@@ -52,6 +74,12 @@ Invalid or incomplete inputs show an em dash placeholder, never `NaN`.
   only when minutes waiting > 0).
 
 ## Formula
+
+In plain language: the fully-loaded hourly cost per attendee is multiplied by
+the attendee count and the meeting length in hours, then the optional overhead
+is added once per meeting. That per-meeting cost is annualized by multiplying
+it by the recurrence's occurrences per year. Separately, the late-start/waiting
+cost is the cost per minute multiplied by the minutes people waited.
 
 ```
 costPerMinute      = attendeeCount × fullyLoadedHourlyRate ÷ 60
@@ -101,7 +129,9 @@ The following are intentionally **not** in the MVP (parked for later):
 - Per-attendee itemized rates and named attendees (MVP uses a blended rate).
 - Permalink / shareable URL encoding state in the query string.
 - CSV export and print-friendly summary card.
-- Currency selection and role-based rate presets.
+- Currency selection, per-country currency and salary-standard switching, and
+  role-based rate presets. (USD is the default for the MVP; per-country support
+  is a planned follow-up, since compensation norms differ by country.)
 - Calendar integrations, persistence, and org-wide dashboards.
 - Backend, accounts, and analytics.
 

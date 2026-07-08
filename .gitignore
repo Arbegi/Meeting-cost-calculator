@@ -1,0 +1,12 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Editor dirs
+.vscode/
+.idea/
+
+# Local Claude config (machine-local, not shared)
+.claude/
