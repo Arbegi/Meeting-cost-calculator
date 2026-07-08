@@ -1,0 +1,2 @@
+- [User Role](user_role.md) — night-loop orchestrator for EduLaika, expects autonomous doc updates
+- [Cycle 24: Information Gaps in Conclusion Card](cycle24-information-gaps-conclusion-card.md) — Information gaps in per-analysis AnalysisConclusionCard, --warning tags, capped at 5, hasConclusion check update

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A neutral, factual calculator for the cost of a meeting. Enter attendees, fully-loaded hourly cost, duration, and recurrence to see per-meeting, per-attendee, and annualized costs."
+    />
+    <title>Meeting Cost Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#results">Skip to results</a>
+
+    <header class="site-header">
+      <div class="container">
+        <h1>Meeting Cost Calculator</h1>
+        <p class="subtitle">
+          Enter a few facts about a meeting to see its cost. Numbers update as
+          you type.
+        </p>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <!-- Inputs -->
+      <form id="meeting-form" class="panel inputs" aria-label="Meeting inputs">
+        <h2 class="panel-title">Inputs</h2>
+
+        <div class="field">
+          <label for="attendees">Attendee count</label>
+          <input
+            type="number"
+            id="attendees"
+            name="attendees"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            value="6"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="hourly-rate">
+            Fully-loaded hourly cost per attendee (USD)
+          </label>
+          <div class="input-with-prefix">
+            <span class="currency-prefix" aria-hidden="true">$</span>
+            <input
+              type="number"
+              id="hourly-rate"
+              name="hourly-rate"
+              min="0"
+              step="1"
+              inputmode="decimal"
+              value="75"
+              required
+              aria-describedby="hourly-rate-help"
+            />
+          </div>
+          <p id="hourly-rate-help" class="help-text">
+            Includes salary plus benefits, payroll tax, and overhead. A
+            fully-loaded figure is more credible than take-home pay alone.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="duration">Duration (minutes)</label>
+          <input
+            type="number"
+            id="duration"
+            name="duration"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            value="30"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="frequency">Recurring frequency</label>
+          <select id="frequency" name="frequency">
+            <option value="one-off">One-off</option>
+            <option value="daily">Daily</option>
+            <option value="weekly" selected>Weekly</option>
+            <option value="biweekly">Biweekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="overhead">
+            Overhead cost per meeting (USD, optional)
+          </label>
+          <div class="input-with-prefix">
+            <span class="currency-prefix" aria-hidden="true">$</span>
+            <input
+              type="number"
+              id="overhead"
+              name="overhead"
+              min="0"
+              step="1"
+              inputmode="decimal"
+              value="0"
+              aria-describedby="overhead-help"
+            />
+          </div>
+          <p id="overhead-help" class="help-text">
+            Flat cost per meeting: room booking, catering, tooling, licenses.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="minutes-waiting">
+            Minutes waiting / late start (optional)
+          </label>
+          <input
+            type="number"
+            id="minutes-waiting"
+            name="minutes-waiting"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            value="0"
+            aria-describedby="minutes-waiting-help"
+          />
+          <p id="minutes-waiting-help" class="help-text">
+            Time attendees spend waiting for a late start or overrun.
+          </p>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <section id="results" class="panel results" aria-live="polite" aria-atomic="true">
+        <h2 class="panel-title">Results</h2>
+
+        <dl class="result-list">
+          <div class="result-row">
+            <dt>Cost of this meeting</dt>
+            <dd id="result-meeting-cost" class="value">$0.00</dd>
+          </div>
+          <div class="result-row">
+            <dt>Cost per attendee</dt>
+            <dd id="result-cost-per-attendee" class="value">$0.00</dd>
+          </div>
+          <div class="result-row">
+            <dt>Annualized recurring cost</dt>
+            <dd id="result-annualized" class="value">$0.00</dd>
+          </div>
+          <div class="result-row">
+            <dt>Cost per minute</dt>
+            <dd id="result-cost-per-minute" class="value">$0.00</dd>
+          </div>
+          <div class="result-row" id="result-late-row" hidden>
+            <dt>Cost of waiting / late start</dt>
+            <dd id="result-late-start" class="value">$0.00</dd>
+          </div>
+        </dl>
+
+        <p id="placeholder" class="placeholder" hidden>
+          Enter attendee count, hourly cost, and duration to see results.
+        </p>
+
+        <details class="transparency">
+          <summary>How this is calculated</summary>
+          <p>
+            Cost per minute =
+            <em>attendee count &times; fully-loaded hourly cost &divide; 60</em>.
+            Cost of this meeting =
+            <em>cost per minute &times; duration in minutes + overhead</em>.
+            Cost per attendee =
+            <em>cost of this meeting &divide; attendee count</em>.
+            Annualized cost =
+            <em>cost of this meeting &times; occurrences per year</em>, using
+            one-off = 1, daily = 260 workdays, weekly = 52, biweekly = 26,
+            monthly = 12. Cost of waiting =
+            <em>cost per minute &times; minutes waited</em>.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          A static, offline-capable calculator. No data leaves your browser.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
